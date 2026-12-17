@@ -1,0 +1,48 @@
+# Gate Alert settings. Restart the program after changing this file.
+site_name: "My Gate"          # appears in messages; keep it under 30 characters
+
+web:
+  host: "127.0.0.1"           # 127.0.0.1 = this computer only. 0.0.0.0 = any device on your Wi-Fi/LAN
+  port: 8080
+
+# One block per camera.
+#   source:    0 or 1 = USB webcam | "rtsp://..." = IP/CCTV camera | "video.mp4" = video file
+#   direction: IN, OUT, or AUTO (one camera for both ways: flips between IN and OUT for each vehicle)
+cameras:
+  - name: "In Gate"
+    source: 0
+    direction: IN
+    enabled: true
+  - name: "Out Gate"
+    source: "rtsp://USER:PASSWORD@192.168.1.65:554/Streaming/Channels/101"
+    direction: OUT
+    enabled: false
+
+recognition:
+  indian_plates_only: true    # false = accept any 4-10 character plate
+  min_votes: 3                # frames that must agree before a plate is accepted
+  max_fps: 8                  # frames checked per second per camera; lower this on a slow PC
+  cooldown_seconds: 60        # ignore the same vehicle until it is out of view for this long
+
+email:
+  enabled: false
+  host: "smtp.gmail.com"
+  port: 587                   # 587 = STARTTLS, 465 = SSL
+  username: "you@gmail.com"
+  password: ""                # Gmail: use an App Password, not your normal password
+  from: "you@gmail.com"
+  attach_photo: true
+
+sms:
+  provider: "none"            # none | fast2sms | msg91
+  fast2sms:
+    api_key: ""
+    route: "dlt"              # dlt = approved template | q = Quick SMS (for testing)
+    sender_id: ""             # DLT header
+    message_id: ""            # template message ID. Variables in order: plate | IN/OUT | site | time
+  msg91:
+    auth_key: ""
+    template_id: ""           # template variables: ##plate## ##direction## ##site## ##time##
+
+admin_email: ""               # optional: also email this address when an UNREGISTERED vehicle is seen
+keep_days: 30                 # photos and log entries older than this are deleted

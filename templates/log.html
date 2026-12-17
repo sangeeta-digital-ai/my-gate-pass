@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Log{% endblock %}{% block body %}<h1>Gate log</h1>
+<form class="row"><label>Vehicle number<input name="q" value="{{ q }}"></label><label>Direction<select name="dir"><option value="">In and out</option>{% for x in ['IN','OUT'] %}<option {{ 'selected' if d==x }}>{{ x }}</option>{% endfor %}</select></label><button>Search</button>
+<a href="{{ url_for('log_csv',q=q,dir=d) }}">Download for Excel (CSV)</a></form>{% include "_events.html" %}{% if events|length==200 %}<p class="dim">Showing the latest 200. The download has all of them.</p>{% endif %}{% endblock %}

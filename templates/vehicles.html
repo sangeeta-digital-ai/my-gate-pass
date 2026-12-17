@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Vehicles{% endblock %}{% block body %}<h1>Registered vehicles</h1>
+<form method="post" class="card" action="{{ url_for('vehicles') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><div class="row">
+<label>Vehicle number<input name="plate" required value="{{ form.plate }}" placeholder="MH12AB1234" autocapitalize="characters"></label>
+<label>Type<select name="kind">{% for k in KINDS %}<option {{ 'selected' if form.kind==k }}>{{ k }}</option>{% endfor %}</select></label>
+<label>Owner name<input name="owner" required value="{{ form.owner }}"></label>
+<label>Mobile<input name="mobile" inputmode="tel" value="{{ form.mobile }}"></label>
+<label>Email<input name="email" type="email" value="{{ form.email }}"></label><button>Save vehicle</button></div>
+<p class="dim">Saving a number that is already registered updates it. Register owners only with their consent.</p></form>
+<ul class="events">{% for v in rows %}<li><div><span class="plate">{{ v.plate }}</span><p>{{ v.owner }}, {{ v.kind }}</p><p class="dim">{{ [v.mobile,v.email]|select|join(', ') }}</p></div>
+<div class="acts"><a href="{{ url_for('vehicles',edit=v.id) }}">Edit</a><form method="post" action="{{ url_for('remove',vid=v.id) }}" onsubmit="return confirm('Remove {{ v.plate }}?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="plain bad">Remove</button></form></div></li>{% else %}<li class="dim">No vehicles registered yet.</li>{% endfor %}</ul>
+<h2>Import from Excel</h2><form method="post" enctype="multipart/form-data" action="{{ url_for('import_csv') }}" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>CSV file with columns plate, kind, owner, mobile, email<input type="file" name="file" accept=".csv" required></label><button>Import</button></form>{% endblock %}

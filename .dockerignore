@@ -1,0 +1,9 @@
+config.yaml
+data/
+gate-data/
+venv/
+__pycache__/
+.git/
+.env
+backups/
+camera-venv/

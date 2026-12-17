@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} | {{ site }}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+{% if session.ok %}<header><strong>{{ site }}</strong><nav>
+{% for e,t in [('home','Gate'),('log_page','Log'),('vehicles','Vehicles'),('test','Test photo'),('alerts','Alerts')] %}<a href="{{ url_for(e) }}" {% if request.endpoint==e %}aria-current="page"{% endif %}>{{ t }}</a>{% endfor %}
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="plain">Log out</button></form></nav></header>{% endif %}
+<main>{% for m in get_flashed_messages() %}<p class="flash" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main></body></html>

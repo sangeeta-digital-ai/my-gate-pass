@@ -1,0 +1,6 @@
+{% if events %}<ul class="events">{% for e in events %}<li>
+{% if e.photo %}<a class="shot" href="{{ url_for('photo',name=e.photo) }}"><img loading="lazy" src="{{ url_for('photo',name=e.photo) }}" alt="Photo of {{ e.plate }}"></a>{% else %}<span class="shot"></span>{% endif %}
+<div><span class="dir {{ e.direction }}">{{ e.direction }}</span> <span class="plate">{{ e.plate }}</span>
+<p>{% if e.owner %}{{ e.owner }}, {{ e.kind }}{% else %}Not registered. <a href="{{ url_for('vehicles',plate=e.plate) }}">Register</a>{% endif %}{% if e.note %} <em>{{ e.note }}</em>{% endif %}</p>
+<p class="dim">{{ e.ts|when }}, {{ e.camera }}{% if e.sent %}<br>{{ e.sent }}{% endif %}{% if e.error %}<br><span class="bad">{{ e.error }}</span>{% endif %}</p></div></li>{% endfor %}</ul>
+{% else %}<p class="dim">No vehicles recorded yet.</p>{% endif %}

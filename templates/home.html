@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Gate{% endblock %}{% block body %}
+{% if not alerts %}<p class="flash">Alerts are off. <a href="{{ url_for('alerts') }}">Turn on email alerts</a></p>{% endif %}
+<dl class="counts"><div><dt>In today</dt><dd>{{ n.IN }}</dd></div><div><dt>Out today</dt><dd>{{ n.OUT }}</dd></div><div><dt>Inside now</dt><dd>{{ inside }}</dd></div></dl>
+<section class="cams">{% for c in cameras %}<figure><img data-live="{{ url_for('live',i=loop.index0) }}" alt=""><figcaption><b>{{ c.name }}</b> {{ c.direction }} <span class="dim" data-status>{{ c.message() }}</span></figcaption></figure>{% else %}<p class="dim">No cameras are enabled in config.yaml.</p>{% endfor %}</section>
+<h2>Latest vehicles</h2>{% include "_events.html" %}
+<script>
+document.querySelectorAll('[data-live]').forEach(i=>{const go=()=>i.src=i.dataset.live+'?'+Date.now();
+i.onload=()=>{i.style.opacity=1;setTimeout(go,700)};i.onerror=()=>{i.style.opacity=0;setTimeout(go,4000)};go()});
+const st=document.querySelectorAll('[data-status]');
+setInterval(()=>fetch('{{ url_for('live_status') }}').then(r=>r.json()).then(d=>st.forEach((e,i)=>{if(d.cameras[i]!==undefined)e.textContent=d.cameras[i]})).catch(()=>{}),1000);
+setTimeout(()=>location.reload(),20000);
+</script>{% endblock %}

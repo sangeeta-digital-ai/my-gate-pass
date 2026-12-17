@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Alerts{% endblock %}{% block body %}<h1>Email alerts are {{ 'on' if on else 'off' }}</h1>
+<form method="post" class="card" autocomplete="off"><input type="hidden" name="csrf" value="{{ csrf }}"><div class="row">
+<label>Gmail address that sends the alerts<input name="username" type="email" required value="{{ form.username }}" placeholder="yourname@gmail.com"></label>
+<label>App Password (16 letters)<input name="app_password" type="password" autocomplete="new-password" {{ '' if has_password else 'required' }} placeholder="{{ 'Saved. Leave empty to keep it' if has_password else '' }}"></label></div>
+<p class="dim">This is not your normal Gmail password. Turn on 2-Step Verification, then create one at <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</p>
+<div class="row"><label>Send the test email to<input name="test_to" type="email" value="{{ form.test_to }}" placeholder="Same address if empty"></label>
+<label>Email for unregistered vehicles (optional)<input name="admin_email" type="email" value="{{ form.admin_email }}" placeholder="security office"></label></div>
+<details><summary>Not using Gmail?</summary><div class="row"><label>Mail server<input name="host" value="{{ form.host }}"></label><label>Port<input name="port" inputmode="numeric" value="{{ form.port }}"></label></div></details>
+<p><button>{{ 'Save' if on else 'Turn on' }} and send test email</button></p></form>
+{% if on %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="off" value="1"><button class="plain bad">Turn email alerts off</button></form>{% endif %}
+<p class="dim">Owners get alerts at the email address saved with their vehicle. SMS is {{ 'off' if sms=='none' else 'on' }}; it is set up in config.yaml.</p>{% endblock %}

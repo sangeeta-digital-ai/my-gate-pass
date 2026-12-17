@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gate
+      POSTGRES_DB: gate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing, run docker-start.bat to create the .env file}
+      TZ: Asia/Kolkata
+    ports:
+      - "127.0.0.1:5433:5432"   # this computer only, for pgAdmin or DBeaver
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gate -d gate"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  gate:
+    build: .
+    image: gate-alert:postgres
+    init: true
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gate:${POSTGRES_PASSWORD}@db:5432/gate
+    ports:
+      - "8080:8080"          # use "127.0.0.1:8080:8080" to allow only this computer
+    volumes:
+      - ./gate-data:/gate    # config.yaml and photos
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options: {max-size: "10m", max-file: "3"}
+    # USB webcam, Linux only: remove the # from the next two lines
+    # devices:
+    #   - /dev/video0:/dev/video0
+
+volumes:
+  pgdata:                    # the database. "docker compose down -v" would DELETE it

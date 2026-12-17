@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Test photo{% endblock %}{% block body %}<h1>Test with a photo</h1>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><div class="row">
+<label>Photo of a car or bike<input type="file" name="photo" accept="image/jpeg,image/png" required></label>
+<label>What to do<select name="direction"><option value="">Only read the number</option><option value="IN">Record as IN and send alert</option><option value="OUT">Record as OUT and send alert</option></select></label><button>Read photo</button></div></form>
+{% if results is not none %}{% for r in results %}{% if r %}<p><span class="plate big">{{ r[0] }}</span>{% if r|length>1 %} <span class="dim">second reading: {{ r[1] }}</span>{% endif %}</p>{% else %}<p>A plate was found but could not be read. Try a closer, sharper photo.</p>{% endif %}{% else %}<p>No number plate was found in this photo.</p>{% endfor %}{% endif %}{% endblock %}

@@ -1,0 +1,6 @@
+fast-alpr[onnx]==0.4.0
+Flask>=3.0,<4
+waitress>=3.0
+PyYAML>=6.0
+requests>=2.31
+psycopg[binary,pool]>=3.2,<4
